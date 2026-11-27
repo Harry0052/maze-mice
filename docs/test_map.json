@@ -1,0 +1,58 @@
+{
+	"title": "Maze Mice",
+	"sweeps": [
+		{"label": "Every maze can be solved the way a child draws (content report)", "file": "docs/maze_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every maze can be solved"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Cannot draw through walls.",
+			"how": "The line is made of cells, and each new cell must be an open path next to the last. A finger that moves fast or slides over a hedge is followed cell by cell along the corridor and stops at the hedge. 400 random finger positions per maze, inside and outside the grid, never put the line on a hedge. On screen, the play-test bot drags a finger straight across a hedge.",
+			"tests": ["test_maze.gd::test_t01_the_line_never_goes_through_a_hedge", "test_maze.gd::test_random_stress_never_breaks_a_maze"],
+			"bot": ["the line never goes through a hedge (T01)"]},
+		{"id": "T02", "text": "Mouse does not cross path corner diagonally.",
+			"how": "A diagonal finger move becomes two up/down/left/right steps through an open cell, or nothing when both cells beside the corner are hedges. Every step of the line, and every step the mouse walks, is one cell up, down, left or right. Checked in every maze.",
+			"tests": ["test_maze.gd::test_t02_no_diagonal_corner_cutting"],
+			"bot": ["the mouse walked the line, two cells"]},
+		{"id": "T03", "text": "Route to exit is solvable.",
+			"how": "Every maze is solved again by the game's own rules, searching every cell, every hazard phase and every cheese collected, with no turning back on the spot except at a dead end or a pick-up, as a child draws. A route with every cheese and a route with both strawberries both exist and win when played step by step, and so does the stored reference route. Where there are hazards, the plain shortest route is caught, so timing matters. The content report repeats all of this.",
+			"tests": ["test_maze.gd::test_t03_every_maze_can_be_solved", "test_maze.gd::test_t03_hazards_really_need_timing"],
+			"bot": ["the mouse hole: hooray", "maze 2 done, with both strawberries", "Rolling Yarn done, timed right"]},
+		{"id": "T04", "text": "Touch lift does not erase path.",
+			"how": "Lifting the finger sends the mouse along the line; nothing in the rules erases it. A new touch on the end of the line carries it on, and a touch away from it changes nothing. Only going back over the line, a touch on the mouse, or Again rubs it out. On screen: the line is still there the moment the finger lifts, and the mouse walks it.",
+			"tests": ["test_maze.gd::test_t04_lifting_the_finger_keeps_the_line", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["lifting the finger keeps the line (T04)", "and the mouse follows it", "the mouse walked the line, two cells"]},
+		{"id": "T05", "text": "Hazard failure leaves earned permanent stars.",
+			"how": "A strawberry is a star the moment it's found, saved at once. In every maze with a hazard, the test takes the 3-star route to a strawberry, then walks into the hazard. The mouse goes back to the start with the cheese, but the maze's stars, the total stars and its finished state all stay. On screen, the bot does the same with the yarn ball.",
+			"tests": ["test_maze.gd::test_t05_a_bump_keeps_stars_already_earned", "test_maze.gd::test_t05_strawberries_are_kept_the_moment_they_are_found"],
+			"bot": ["a strawberry: a star at once", "walked into the yarn ball", "back to the start, gently (T05)", "and the strawberry's star is kept (T05)"]},
+		{"id": "T06", "text": "Game works without reading.",
+			"how": "Every button a child can press has a picture. The goals are drawn cheese and strawberries, ticked when found. The first maze shows a finger drawing the way, with no words, and so does any maze left untouched for a few seconds. Hazards show their tracks and where they'll be. The first maze is finished by drawing from the mouse to the hole. On every screen of the play-through, every visible button is checked for a picture.",
+			"tests": ["test_maze.gd::test_t06_the_game_works_without_reading"],
+			"bot": ["home: every button has a picture", "maze: every button has a picture", "ResultsModal: every button has a picture", "map: every button has a picture", "burrow: every button has a picture"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home: every text has enough contrast"]},
+		{"case": "First tutorial", "how": "PLAY opens the first maze straight away. A finger draws the way, with no words; one stroke from the mouse to the hole finishes it.", "bot": ["the first maze is guided", "the guide is done after the first maze"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification is sent mid-maze. The finger is let go (the line stays) and the attempt is saved. A real call needs a device.", "bot": ["the mouse's place is on disk"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the mouse's place is on disk"]},
+		{"case": "Rapid double tapping", "how": "A maze finishes once and a strawberry counts once. Random taps, touches and steps are part of the soak and the random-stress test.", "tests": ["test_maze.gd::test_t05_strawberries_are_kept_the_moment_they_are_found", "test_maze.gd::test_mazes_open_in_order_and_mice_are_rescued_once", "test_maze.gd::test_random_stress_never_breaks_a_maze"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A finger dragged past the maze's edge leaves the line at the last open cell. The soak drags touches past the edges of the screen.", "tests": ["test_maze.gd::test_t01_the_line_never_goes_through_a_hedge"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. The maze is scaled to fit, from a 360 x 640 phone to a 768 x 1024 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "Hazards move one step each time the mouse does, never by time, so the same line always gives the same result at any frame rate. Walking and sliding are animation only.", "tests": ["test_maze.gd::test_t03_every_maze_can_be_solved"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion", "test_maze.gd::test_every_sound_can_be_switched_off"], "bot": ["'All sound off' silences everything"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network", "test_maze.gd::test_nothing_in_the_game_leads_outside_it"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_maze.gd::test_a_damaged_save_is_repaired"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Finishing a maze again is never 'new'; a mouse is rescued once.", "tests": ["test_maze.gd::test_mazes_open_in_order_and_mice_are_rescued_once"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 1,500 random finger positions, touches, walks and restarts in each of the 18 mazes. The checks: the line stays a chain of open cells, the mouse stays on a path, and the step count never goes below zero.", "tests": ["test_maze.gd::test_random_stress_never_breaks_a_maze"]},
+		{"case": "Progress and the burrow", "how": "Each maze opens the next; stars never gate progress. A lost mouse is rescued at the end of each world. Four furnishings open with stars, and their colour changes with a tap.", "tests": ["test_maze.gd::test_mazes_open_in_order_and_mice_are_rescued_once", "test_maze.gd::test_furnishings_open_with_stars_and_change_colour"], "bot": ["Pip is rescued", "tap the bed: a new colour", "Pip runs the mazes now"]}
+	],
+	"not_tested": [
+		"Play by real children on a physical phone or tablet.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

@@ -1,0 +1,26 @@
+Maze Mice content report: 18 mazes in 3 worlds.
+
+   1 First Nibble      world 1  5x7  cheese 1  yarn 0  pounce 0  route  6 steps,  0 turns; 3 stars  8 steps  OK
+   2 Round the Corner  world 1  5x7  cheese 1  yarn 0  pounce 0  route  7 steps,  1 turns; 3 stars 11 steps  OK
+   3 Zig and Zag       world 1  5x7  cheese 1  yarn 0  pounce 0  route 12 steps,  5 turns; 3 stars 12 steps  OK
+   4 Bean Rows         world 1  5x7  cheese 1  yarn 0  pounce 0  route 13 steps,  6 turns; 3 stars 15 steps  OK
+   5 Daisy Loop        world 1  5x7  cheese 2  yarn 0  pounce 0  route 11 steps,  4 turns; 3 stars 17 steps  OK
+   6 Rolling Yarn      world 1  5x7  cheese 1  yarn 1  pounce 0  route 13 steps,  4 turns; 3 stars 15 steps  OK
+   7 Root Hall         world 2  7x7  cheese 2  yarn 1  pounce 0  route 17 steps,  7 turns; 3 stars 21 steps  OK
+   8 Pebble Pass       world 2  7x7  cheese 2  yarn 1  pounce 0  route 15 steps,  5 turns; 3 stars 27 steps  OK
+   9 Worm Way          world 2  7x7  cheese 2  yarn 2  pounce 0  route 18 steps,  5 turns; 3 stars 20 steps  OK
+  10 Mushroom Ring     world 2  7x7  cheese 3  yarn 2  pounce 0  route 19 steps,  6 turns; 3 stars 23 steps  OK
+  11 Lantern Bend      world 2  7x7  cheese 2  yarn 2  pounce 0  route 23 steps,  8 turns; 3 stars 25 steps  OK
+  12 Deep Burrow       world 2  7x7  cheese 3  yarn 2  pounce 0  route 25 steps,  8 turns; 3 stars 37 steps  OK
+  13 Jam Jars          world 3  7x9  cheese 2  yarn 0  pounce 1  route 21 steps,  7 turns; 3 stars 25 steps  OK
+  14 Cracker Crossing  world 3  7x9  cheese 2  yarn 0  pounce 2  route 26 steps,  9 turns; 3 stars 30 steps  OK
+  15 Teacup Turns      world 3  7x9  cheese 3  yarn 1  pounce 1  route 28 steps,  9 turns; 3 stars 30 steps  OK
+  16 Biscuit Tin       world 3  7x9  cheese 3  yarn 1  pounce 2  route 27 steps,  7 turns; 3 stars 31 steps  OK
+  17 Spice Shelf       world 3  7x9  cheese 3  yarn 2  pounce 1  route 28 steps,  8 turns; 3 stars 32 steps  OK
+  18 The Big Cheese    world 3  7x9  cheese 3  yarn 2  pounce 2  route 27 steps,  9 turns; 3 stars 29 steps  OK
+
+  The Garden   6 mazes; at the end, Pip waits  OK
+  The Tunnels  6 mazes; at the end, Bramble waits  OK
+  The Pantry   6 mazes; at the end, Clover waits  OK
+
+RESULT: every maze can be solved the way a child draws, with three stars possible, and every hazard needs timing

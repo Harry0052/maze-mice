@@ -1,0 +1,760 @@
+{
+ "_comment": "Generated and checked by tools/maze_tool.py, then frozen; see README 'Making mazes'. Rows are y = 0 at the top. # hedge, . path, S start, E mouse hole, C cheese (needed), g strawberry (an optional star). Yarn balls roll back and forth along 'track'; pounce toys at 'cell' pop up for 'up' steps then hide for 'down'. Both move one step each time the mouse does. 'solution' is the shortest route with every cheese; 'full' also takes every strawberry.",
+ "levels": [
+  {
+   "id": "first_nibble",
+   "name": "First Nibble",
+   "world": 1,
+   "map": [
+    "##S##",
+    "##.##",
+    "##g##",
+    "##C##",
+    "#g.##",
+    "##.##",
+    "##E##"
+   ],
+   "yarn": [],
+   "pounce": [],
+   "solution": "DDDDDD",
+   "full": "DDDDLRDD"
+  },
+  {
+   "id": "one_turn",
+   "name": "Round the Corner",
+   "world": 1,
+   "map": [
+    "#####",
+    "#S.C#",
+    "#g#.#",
+    "###.#",
+    "###.#",
+    "##g.#",
+    "###E#"
+   ],
+   "yarn": [],
+   "pounce": [],
+   "solution": "RRDDDDD",
+   "full": "DURRDDDDLRD"
+  },
+  {
+   "id": "two_turns",
+   "name": "Zig and Zag",
+   "world": 1,
+   "map": [
+    "#S..#",
+    "###C#",
+    "#g..#",
+    "#.###",
+    "#..g#",
+    "###.#",
+    "###E#"
+   ],
+   "yarn": [],
+   "pounce": [],
+   "solution": "RRDDLLDDRRDD",
+   "full": "RRDDLLDDRRDD"
+  },
+  {
+   "id": "bean_rows",
+   "name": "Bean Rows",
+   "world": 1,
+   "map": [
+    ".g..S",
+    ".#.##",
+    ".g...",
+    ".###.",
+    "..C#.",
+    "##.#.",
+    ".E..."
+   ],
+   "yarn": [],
+   "pounce": [],
+   "solution": "LLDDLLDDRRDDL",
+   "full": "LLLLDDRLDDRRDDL"
+  },
+  {
+   "id": "daisy_loop",
+   "name": "Daisy Loop",
+   "world": 1,
+   "map": [
+    ".#g..",
+    ".#.#.",
+    "S.C..",
+    "##.#C",
+    ".....",
+    ".#.##",
+    "...Eg"
+   ],
+   "yarn": [],
+   "pounce": [],
+   "solution": "RRRRDDLLDDR",
+   "full": "RRUUDDRRDDLLDDRRL"
+  },
+  {
+   "id": "rolling_yarn",
+   "name": "Rolling Yarn",
+   "world": 1,
+   "map": [
+    "gE.C.",
+    ".#.#.",
+    "..g..",
+    ".###.",
+    "...#.",
+    ".#.#.",
+    ".#S.."
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "offset": 2
+    }
+   ],
+   "pounce": [],
+   "solution": "UULLUUUURRRLL",
+   "full": "UULLUURRUURLLLR"
+  },
+  {
+   "id": "root_hall",
+   "name": "Root Hall",
+   "world": 2,
+   "map": [
+    ".E..g..",
+    ".###.#.",
+    ".......",
+    "######.",
+    ".....C.",
+    ".#####.",
+    "g.S...C"
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "offset": 1
+    }
+   ],
+   "pounce": [],
+   "solution": "RRRRUULRUULLUULLL",
+   "full": "LLRRRRRRUULRUULLUULLL"
+  },
+  {
+   "id": "pebble_pass",
+   "name": "Pebble Pass",
+   "world": 2,
+   "map": [
+    ".gg.CE.",
+    "C#.#.##",
+    ".......",
+    ".#####.",
+    "....S#.",
+    ".###.#.",
+    "...#..."
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "offset": 0
+    }
+   ],
+   "pounce": [],
+   "solution": "LLLLUUUDRRUURRR",
+   "full": "LLLLUUUURLDDRRRRUUDDLLUURRR"
+  },
+  {
+   "id": "worm_way",
+   "name": "Worm Way",
+   "world": 2,
+   "map": [
+    "......S",
+    ".#.###.",
+    ".#...CC",
+    "g#.#.#g",
+    ".#...#.",
+    ".###.#.",
+    "E......"
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "offset": 3
+    },
+    {
+     "track": [
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "offset": 1
+    }
+   ],
+   "pounce": [],
+   "solution": "DDLRUULLLLLLDDDDDD",
+   "full": "DDLRDUUULLLLLLDDDDDD"
+  },
+  {
+   "id": "mushroom_ring",
+   "name": "Mushroom Ring",
+   "world": 2,
+   "map": [
+    "...gg#C",
+    "E#C###C",
+    ".......",
+    ".#.#.#.",
+    "...#.#.",
+    ".#.#.#.",
+    ".#..S.."
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "offset": 1
+    },
+    {
+     "track": [
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "offset": 2
+    }
+   ],
+   "pounce": [],
+   "solution": "RRUUUUUUDDLLLLUULLD",
+   "full": "RRUUUUUUDDLLLLUURRLLLLD"
+  },
+  {
+   "id": "lantern_bend",
+   "name": "Lantern Bend",
+   "world": 2,
+   "map": [
+    ".g.....",
+    ".###.#.",
+    ".E.#..S",
+    "##g#.#.",
+    "..C..#.",
+    ".###.#.",
+    ".....C."
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "offset": 4
+    },
+    {
+     "track": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "offset": 3
+    }
+   ],
+   "pounce": [],
+   "solution": "DDDDLRUUUUUULLDDDDLLUUL",
+   "full": "DDDDLLUUUUUULLLLDDRRDDUUL"
+  },
+  {
+   "id": "deep_burrow",
+   "name": "Deep Burrow",
+   "world": 2,
+   "map": [
+    "g....C.",
+    ".#.#.#.",
+    "....S#.",
+    ".###.#E",
+    ".....#.",
+    ".#.#g#C",
+    "...#..C"
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "offset": 1
+    },
+    {
+     "track": [
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "offset": 3
+    }
+   ],
+   "pounce": [],
+   "solution": "LLUURRDDDDDDRRUUUUUULRDDD",
+   "full": "LLUULLDDRRUULLDDRRRRDDDDRRUUUUUULRDDD"
+  },
+  {
+   "id": "jam_jars",
+   "name": "Jam Jars",
+   "world": 3,
+   "map": [
+    ".......",
+    "####.#.",
+    "...#S..",
+    "##.#.#.",
+    ".#C..#.",
+    "C###.#.",
+    ".......",
+    ".###.#.",
+    ".Eg...g"
+   ],
+   "yarn": [],
+   "pounce": [
+    {
+     "cell": [
+      3,
+      6
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 3
+    }
+   ],
+   "solution": "DDLLRRDDDDLLLLUUUDDDR",
+   "full": "DDLLRRDDDDRRLLLLLLUUUDDDR"
+  },
+  {
+   "id": "cracker_crossing",
+   "name": "Cracker Crossing",
+   "world": 3,
+   "map": [
+    "..g..#E",
+    ".#.#.#.",
+    ".......",
+    "##.####",
+    ".#.....",
+    ".#.###g",
+    "....C#C",
+    ".###.#.",
+    "....S.."
+   ],
+   "yarn": [],
+   "pounce": [
+    {
+     "cell": [
+      6,
+      7
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 2
+    },
+    {
+     "cell": [
+      6,
+      8
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 1
+    }
+   ],
+   "solution": "UULLUURRRRDDUULLLLUURRRRUU",
+   "full": "UULLUURRRRDDUULLLLUUUUDDRRRRUU"
+  },
+  {
+   "id": "teacup_turns",
+   "name": "Teacup Turns",
+   "world": 3,
+   "map": [
+    "S......",
+    ".#.#.#.",
+    "C......",
+    "##.#.##",
+    "...#...",
+    ".#####C",
+    ".#..E#.",
+    ".#g#.#g",
+    ".....C."
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "offset": 0
+    }
+   ],
+   "pounce": [
+    {
+     "cell": [
+      4,
+      1
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 0
+    }
+   ],
+   "solution": "DDRRDDLLDDDDRRRRRRUUUDDDLLUU",
+   "full": "DDRRDDLLDDDDRRUDRRRRUUUDDDLLUU"
+  },
+  {
+   "id": "biscuit_tin",
+   "name": "Biscuit Tin",
+   "world": 3,
+   "map": [
+    "..C....",
+    ".###.#.",
+    ".#.....",
+    ".#.#.##",
+    ".#g...S",
+    "E#.###.",
+    ".#...gC",
+    ".###.#.",
+    "..C...."
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "offset": 0
+    }
+   ],
+   "pounce": [
+    {
+     "cell": [
+      2,
+      2
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 3
+    },
+    {
+     "cell": [
+      0,
+      7
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 3
+    }
+   ],
+   "solution": "DDLLDDLLLLUUUUUUUURRLLDDDDD",
+   "full": "DDLLDDLLRRUULLUURRUUUULLLLDDDDD"
+  },
+  {
+   "id": "spice_shelf",
+   "name": "Spice Shelf",
+   "world": 3,
+   "map": [
+    "......E",
+    ".###.#.",
+    "g#.....",
+    ".#.###.",
+    "...C.#.",
+    "C###.#.",
+    "..S..#.",
+    ".#.#.#.",
+    "C.g...."
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       0,
+       8
+      ],
+      [
+       1,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "offset": 0
+    },
+    {
+     "track": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "offset": 3
+    }
+   ],
+   "pounce": [
+    {
+     "cell": [
+      0,
+      4
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 1
+    }
+   ],
+   "solution": "RRUULRDDLLLLDDUUUUUUUURRRRRR",
+   "full": "RRUULRDDDDLLUULLDDUUUUUUUURRRRRR"
+  },
+  {
+   "id": "big_cheese",
+   "name": "The Big Cheese",
+   "world": 3,
+   "map": [
+    ".......",
+    ".#.#C#.",
+    ".#g..#S",
+    ".###.#.",
+    "C......",
+    "C#####.",
+    "......g",
+    ".#.#.##",
+    ".E....."
+   ],
+   "yarn": [
+    {
+     "track": [
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       8
+      ]
+     ],
+     "offset": 3
+    },
+    {
+     "track": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "offset": 4
+    }
+   ],
+   "pounce": [
+    {
+     "cell": [
+      0,
+      0
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 0
+    },
+    {
+     "cell": [
+      0,
+      3
+     ],
+     "up": 2,
+     "down": 2,
+     "offset": 3
+    }
+   ],
+   "solution": "UULLDURRDDDDDDLLLLLLUUDDDDR",
+   "full": "UULLDDLLRRDDRRDDLLLLLLUUDDDDR"
+  }
+ ]
+}

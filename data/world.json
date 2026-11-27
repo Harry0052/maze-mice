@@ -1,0 +1,21 @@
+{
+	"_comment": "Maze Mice: the three worlds, the mice (Nib, and the three to rescue - each waits at the end of a world), the burrow's furnishings (unlocked by stars; tap to change colour) and tuning. Stars: 1 for reaching the mouse hole with every cheese, +1 for each of a maze's two strawberries, kept forever once found.",
+	"worlds": [
+		{"id": 1, "name": "The Garden", "ground": "B9E0C6", "path": "F4E6C4", "hedge": "5E9C74", "hedge_top": "8BC7A2"},
+		{"id": 2, "name": "The Tunnels", "ground": "D9C3A5", "path": "F3E3C7", "hedge": "8A6A4F", "hedge_top": "B08C6B"},
+		{"id": 3, "name": "The Pantry", "ground": "D6E2EC", "path": "FFF4E3", "hedge": "6E8FA8", "hedge_top": "9DB7CA"}
+	],
+	"mice": [
+		{"id": "nib", "name": "Nib", "fur": "B9A898", "ear": "F3B6B0", "extra": "none", "rescued_by": ""},
+		{"id": "pip", "name": "Pip", "fur": "E8D9C4", "ear": "F7C1BB", "extra": "bow", "rescued_by": "rolling_yarn"},
+		{"id": "bramble", "name": "Bramble", "fur": "8C6B55", "ear": "E6A69C", "extra": "scarf", "rescued_by": "deep_burrow"},
+		{"id": "clover", "name": "Clover", "fur": "A3A9B5", "ear": "F0B3C0", "extra": "glasses", "rescued_by": "big_cheese"}
+	],
+	"furniture": [
+		{"id": "bed", "name": "Leaf bed", "stars": 3, "colors": ["8BC7A2", "EFC36C", "E69A8D"]},
+		{"id": "rug", "name": "Round rug", "stars": 9, "colors": ["6E8FA8", "E69A8D", "B49AD6"]},
+		{"id": "lamp", "name": "Firefly lamp", "stars": 18, "colors": ["F7D774", "9DE0D0", "F2A7C3"]},
+		{"id": "shelf", "name": "Acorn shelf", "stars": 30, "colors": ["A0785A", "8BC7A2", "6E8FA8"]}
+	],
+	"tuning": {"step_secs": 0.2, "catch_secs": 1.0, "min_cell": 44, "max_cell": 72, "begin_reach": 0.85}
+}
