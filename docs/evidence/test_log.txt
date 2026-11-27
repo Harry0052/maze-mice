@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== Maze Mice tests (Godot 4.7.2-stable (official)) ===
+PASS  test_compile.gd::test_every_script_compiles  (48 checks, 401 ms)
+PASS  test_flow.gd::test_full_screen_flow_and_state_machine  (46 checks, 202 ms)
+PASS  test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute  (10 checks, 1 ms)
+PASS  test_kit.gd::test_reduce_motion_switch_disables_slow_motion  (4 checks, 0 ms)
+PASS  test_kit.gd::test_vibration_switch  (2 checks, 0 ms)
+PASS  test_kit.gd::test_larger_text_scales_fonts  (2 checks, 0 ms)
+PASS  test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings  (13 checks, 2 ms)
+PASS  test_kit.gd::test_flush_saves_every_change_even_without_commit  (7 checks, 3 ms)
+PASS  test_kit.gd::test_game_needs_no_network  (377 checks, 8 ms)
+PASS  test_maze.gd::test_t01_the_line_never_goes_through_a_hedge  (21 checks, 341 ms)
+PASS  test_maze.gd::test_t02_no_diagonal_corner_cutting  (37 checks, 125 ms)
+PASS  test_maze.gd::test_t03_every_maze_can_be_solved  (112 checks, 290 ms)
+PASS  test_maze.gd::test_t03_hazards_really_need_timing  (26 checks, 36 ms)
+PASS  test_maze.gd::test_t04_lifting_the_finger_keeps_the_line  (10 checks, 0 ms)
+PASS  test_maze.gd::test_t05_a_bump_keeps_stars_already_earned  (26 checks, 199 ms)
+PASS  test_maze.gd::test_t05_strawberries_are_kept_the_moment_they_are_found  (6 checks, 1 ms)
+PASS  test_maze.gd::test_t06_the_game_works_without_reading  (4 checks, 1 ms)
+PASS  test_maze.gd::test_mazes_open_in_order_and_mice_are_rescued_once  (11 checks, 4 ms)
+PASS  test_maze.gd::test_furnishings_open_with_stars_and_change_colour  (8 checks, 9 ms)
+PASS  test_maze.gd::test_a_damaged_save_is_repaired  (16 checks, 0 ms)
+PASS  test_maze.gd::test_random_stress_never_breaks_a_maze  (18 checks, 742 ms)
+PASS  test_maze.gd::test_nothing_in_the_game_leads_outside_it  (3 checks, 11 ms)
+PASS  test_maze.gd::test_every_sound_can_be_switched_off  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_first_launch_uses_defaults_without_a_file  (4 checks, 0 ms)
+PASS  test_save_store.gd::test_round_trip_preserves_types_and_values  (11 checks, 0 ms)
+PASS  test_save_store.gd::test_write_is_atomic_and_keeps_a_backup  (7 checks, 1 ms)
+PASS  test_save_store.gd::test_corrupt_main_file_recovers_from_backup  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing  (18 checks, 3 ms)
+PASS  test_save_store.gd::test_invalid_fields_are_repaired_field_by_field  (10 checks, 0 ms)
+PASS  test_save_store.gd::test_partially_valid_save_keeps_the_good_fields  (4 checks, 0 ms)
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] _read_dict (res://kit/save_store.gd:129)
+         [1] load_data (res://kit/save_store.gd:40)
+         [2] test_non_finite_numbers_are_rejected (res://tests/test_save_store.gd:130)
+         [3] run (res://kit/testing/runner.gd:52)
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] _read_dict (res://kit/save_store.gd:129)
+         [1] load_data (res://kit/save_store.gd:40)
+         [2] test_non_finite_numbers_are_rejected (res://tests/test_save_store.gd:130)
+         [3] run (res://kit/testing/runner.gd:52)
+PASS  test_save_store.gd::test_non_finite_numbers_are_rejected  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_migration_hook_runs_for_older_versions  (5 checks, 0 ms)
+PASS  test_save_store.gd::test_sanitize_hook_applies_domain_rules  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_reset_can_keep_selected_keys  (2 checks, 0 ms)
+PASS  test_save_store.gd::test_repeated_saves_and_loads_are_stable  (13 checks, 67 ms)
+
+RESULT: 35 passed, 0 failed, 889 checks, 2.46 s
+STATUS: PASS
+
